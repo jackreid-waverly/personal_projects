@@ -7,13 +7,35 @@ A visual book discovery app that lets you:
 - see a quick rating distribution chart
 - jump to Goodreads search pages for each book
 
-## How to run
+## Quick start (recommended)
+
+```bash
+npm start
+```
+
+Then open this exact URL:
+
+- <http://127.0.0.1:8000/index.html>
+
+## Alternate run command
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Open: <http://localhost:8000>
+## If your preview says "Not Found"
+
+That usually means the server is running from a different folder.
+Run from the repository root (`/workspace/personal_projects`) and use:
+
+```bash
+cd /workspace/personal_projects
+python3 -m http.server 8000
+```
+
+Then open:
+
+- <http://127.0.0.1:8000/index.html>
 
 ## How to use
 
