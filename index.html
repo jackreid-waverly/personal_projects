@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Scout</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>📚 Book Scout</h1>
+        <p>Find books by vibe, then sort and visualize what you found.</p>
+      </header>
+
+      <section class="how-to" aria-label="How to use">
+        <h2>How to use</h2>
+        <ol>
+          <li>Choose a genre and mood.</li>
+          <li>Click <strong>Find books</strong>.</li>
+          <li>Use <strong>Sort by</strong> to reorder by rating, year, or title.</li>
+          <li>Use the Goodreads link on each card to view reviews and stars there.</li>
+        </ol>
+      </section>
+
+      <section class="controls" aria-label="Recommendation controls">
+        <label>
+          Genre
+          <select id="genre">
+            <option value="fantasy">Fantasy</option>
+            <option value="science_fiction">Science Fiction</option>
+            <option value="mystery">Mystery</option>
+            <option value="romance">Romance</option>
+            <option value="historical_fiction">Historical Fiction</option>
+            <option value="horror">Horror</option>
+            <option value="biography">Biography</option>
+            <option value="self_help">Self-Help</option>
+          </select>
+        </label>
+
+        <label>
+          Reading mood
+          <select id="mood">
+            <option value="light">Light & easy</option>
+            <option value="emotional">Emotional</option>
+            <option value="thoughtful">Thoughtful</option>
+            <option value="adventurous">Adventurous</option>
+            <option value="cozy">Cozy</option>
+          </select>
+        </label>
+
+        <label>
+          Sort by
+          <select id="sortBy">
+            <option value="rating_desc">Rating (high → low)</option>
+            <option value="rating_asc">Rating (low → high)</option>
+            <option value="year_desc">Year (newest)</option>
+            <option value="year_asc">Year (oldest)</option>
+            <option value="title_asc">Title (A → Z)</option>
+          </select>
+        </label>
+
+        <button id="findBooks">Find books</button>
+      </section>
+
+      <section class="viz" aria-label="Ratings visualization">
+        <h2>Rating distribution</h2>
+        <canvas id="ratingChart" width="920" height="200"></canvas>
+      </section>
+
+      <section>
+        <h2>Recommendations</h2>
+        <p id="status" role="status" aria-live="polite"></p>
+        <div id="results" class="results"></div>
+      </section>
+    </main>
+
+    <template id="book-card-template">
+      <article class="book-card">
+        <h3 class="title"></h3>
+        <p class="author"></p>
+        <p class="meta"></p>
+        <p class="rating"></p>
+        <div class="links">
+          <a class="open-library-link" target="_blank" rel="noreferrer">Open Library</a>
+          <a class="goodreads-link" target="_blank" rel="noreferrer">Goodreads</a>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
